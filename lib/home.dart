@@ -12,6 +12,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
 
   final _formKey = GlobalKey<FormState>();
+  Priority _selectedPriority = Priority.low;
 
   final List<Todo> todos = [
     const Todo(
@@ -80,6 +81,23 @@ class _HomeState extends State<Home> {
                   ),
 
                   //Todo Priority
+
+                  DropdownButtonFormField(
+                    value: _selectedPriority,
+                      decoration: InputDecoration(
+                        label: Text("Priority of the Todo"),
+                      ),
+                      items: Priority.values.map((p){
+                    return DropdownMenuItem(
+                      value: p,
+                      child: Text(p.title),
+                    );
+                  }).toList(),
+                      onChanged: (v){
+                      setState(() {
+                        _selectedPriority = v!;
+                      });
+                      }),
 
                   //submit button
                   FilledButton(
