@@ -11,23 +11,21 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
 
+  final _formKey = GlobalKey<FormState>();
 
   final List<Todo> todos = [
     const Todo(
-      title: 'Buy milk', 
-      description: 'There is no milk left in the fridge!',
-      priority: Priority.high
-    ),
+        title: 'Buy milk',
+        description: 'There is no milk left in the fridge!',
+        priority: Priority.high),
     const Todo(
-      title: 'Make the bed', 
-      description: 'Keep things tidy please..',
-      priority: Priority.low
-    ),
+        title: 'Make the bed',
+        description: 'Keep things tidy please..',
+        priority: Priority.low),
     const Todo(
-      title: 'Pay bills', 
-      description: 'The gas bill needs paying ASAP.',
-      priority: Priority.urgent
-    ),
+        title: 'Pay bills',
+        description: 'The gas bill needs paying ASAP.',
+        priority: Priority.urgent),
   ];
 
   @override
@@ -41,11 +39,36 @@ class _HomeState extends State<Home> {
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(child: TodoList(todos: todos)),
-        
             // form stuff below here
-            
+
+            Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  //Todo Title
+
+                  //Todo Description
+
+                  //Todo Priority
+
+                  //submit button
+                  FilledButton(
+                      onPressed: () {},
+                      style: FilledButton.styleFrom(
+                      backgroundColor: Colors.grey[800],
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)
+                        )
+                    ),
+                    child: Text('Submit'),
+                  )
+                ],
+              ),
+            )
           ],
         ),
       ),
