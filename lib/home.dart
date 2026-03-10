@@ -50,14 +50,42 @@ class _HomeState extends State<Home> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   //Todo Title
+                  TextFormField(
+                    maxLength: 20,
+                    decoration: InputDecoration(
+                      label: Text("Todo Title"),
+                    ),
+                    validator: (value){
+                      if(value == null || value.isEmpty){
+                        return "Please enter a title";
+                      }
+                      return null;
+                    },
+
+                  ),
 
                   //Todo Description
+                  TextFormField(
+                    maxLength: 40,
+                    decoration: InputDecoration(
+                      label: Text("Todo Description"),
+                    ),
+                    validator: (value){
+                      if(value == null || value.isEmpty || value.length < 5){
+                        return "Please enter a description at least 5 characters long";
+                      }
+                      return null;
+                    },
+
+                  ),
 
                   //Todo Priority
 
                   //submit button
                   FilledButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        _formKey.currentState!.validate();
+                      },
                       style: FilledButton.styleFrom(
                       backgroundColor: Colors.grey[800],
                         shape: RoundedRectangleBorder(
