@@ -13,6 +13,8 @@ class _HomeState extends State<Home> {
 
   final _formKey = GlobalKey<FormState>();
   Priority _selectedPriority = Priority.low;
+  String _title = "";
+  String _description ="";
 
   final List<Todo> todos = [
     const Todo(
@@ -62,6 +64,9 @@ class _HomeState extends State<Home> {
                       }
                       return null;
                     },
+                    onSaved: (value){
+                      _title = value!;
+                    },
 
                   ),
 
@@ -77,7 +82,9 @@ class _HomeState extends State<Home> {
                       }
                       return null;
                     },
-
+                      onSaved: (value){
+                        _description = value!;
+                      },
                   ),
 
                   //Todo Priority
@@ -102,7 +109,13 @@ class _HomeState extends State<Home> {
                   //submit button
                   FilledButton(
                       onPressed: () {
-                        _formKey.currentState!.validate();
+                        if(_formKey.currentState!.validate()){
+                          _formKey.currentState!.save();
+
+                          setState(() {
+                            todos.add(Todo(title: _title, description: _description, priority: _selectedPriority));
+                          });
+                        }
                       },
                       style: FilledButton.styleFrom(
                       backgroundColor: Colors.grey[800],
