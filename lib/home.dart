@@ -115,6 +115,9 @@ class _HomeState extends State<Home> {
                           setState(() {
                             todos.add(Todo(title: _title, description: _description, priority: _selectedPriority));
                           });
+
+                          _formKey.currentState!.reset();
+                          _selectedPriority = Priority.low;
                         }
                       },
                       style: FilledButton.styleFrom(
